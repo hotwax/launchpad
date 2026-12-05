@@ -70,11 +70,11 @@ const appInfo = [{
   type: 'Inventory',
   appPermission: "APP_INVENTORY_COUNT_VIEW",
 }, {
-  handle: 'transfers',
-  name: 'Transfers',
-  resource: require('../assets/images/Transfers.svg'),
+  handle: 'inventory',
+  name: 'Inventory',
+  resource: require('../assets/images/Inventory.svg'),
   type: 'Inventory',
-  appPermission: "APP_TRANSFERS_VIEW",
+  appPermission: "APP_INVENTORY_VIEW",
 }, {
   handle: 'import',
   name: 'Import',
@@ -119,6 +119,8 @@ const showToast = async (message: string) => {
 
 const isMaargLogin = (handle: string, environment = "") => {
   const appHandle = environment ? handle + environment : handle
+  // The Inventory tile and redirects from the new app both use Maarg authentication.
+  if (/^inventory(?:-dev|-uat)?$/.test(appHandle) || /^https:\/\/inventory(?:-dev|-uat)?\.hotwax\.io(?:[/?#]|$)/i.test(appHandle)) return true
   const maargLoginApps = JSON.parse(process.env.VUE_APP_MAARG_LOGIN ? process.env.VUE_APP_MAARG_LOGIN : [])
   return maargLoginApps.some((appName: string) => appHandle.includes(appName))
 }
