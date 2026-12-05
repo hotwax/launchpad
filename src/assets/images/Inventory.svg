@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="186" height="204" viewBox="0 0 186 204" fill="none">
+  <path d="M14 56 93 10.4 172 56v91.2L93 192.8l-79-45.6Z" stroke="#EC2227" stroke-width="2.25"/>
+  <defs>
+    <g id="carton" stroke="#9B1721" stroke-width="1.7" stroke-linejoin="round">
+      <path d="m0 0 24-14L48 0 24 14Z" fill="#FF6C68"/>
+      <path d="m0 0 24 14v28L0 28Z" fill="#E53237"/>
+      <path d="m24 14 24-14v28L24 42Z" fill="#B8202A"/>
+      <path d="m10-6 5-3L39 5v8l-5 3V8Z" fill="#FFAE9C" stroke="none"/>
+    </g>
+  </defs>
+  <use href="#carton" x="43" y="102"/>
+  <use href="#carton" x="94" y="102"/>
+  <use href="#carton" x="68.5" y="66"/>
+</svg>
