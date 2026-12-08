@@ -210,6 +210,10 @@ export default defineComponent({
         return app.requiresAuth ? true : false
       }
 
+      if (app.handle === 'transfers' && hasPermission(Actions.APP_INVENTORY_VIEW)) {
+        return true
+      }
+
       const hasLegacyPermission = app.appLegacyPermission ? hasPermission(Actions[app.appLegacyPermission]) : false;
       const hasNewPermission = app.appPermission ? hasPermission(Actions[app.appPermission]) : false;
 
