@@ -70,11 +70,18 @@ const appInfo = [{
   type: 'Inventory',
   appPermission: "APP_INVENTORY_COUNT_VIEW",
 }, {
+  handle: 'transfers',
+  name: 'Transfers',
+  resource: require('../assets/images/Transfers.svg'),
+  type: 'Inventory',
+  appPermission: "APP_TRANSFERS_VIEW",
+}, {
   handle: 'inventory',
   name: 'Inventory',
   resource: require('../assets/images/Inventory.svg'),
   type: 'Inventory',
   appPermission: "APP_INVENTORY_VIEW",
+  requiresAuth: true,
 }, {
   handle: 'import',
   name: 'Import',

@@ -177,6 +177,8 @@ export default defineComponent({
       }
     },
     generateAppLink(app: any, appEnvironment = '') {
+      if (app.handle === 'inventory' && this.isAppBlocked(app)) return
+      const targetEnvironment = app.handle === 'inventory' ? this.devHandle : appEnvironment
       let handle = app.handle
       // Below logic handles the redirection of user to legacy or new app version
       /*
@@ -191,8 +193,8 @@ export default defineComponent({
         handle = app.handle + "-legacy"
       }
 
-      const oms = isMaargLogin(handle, appEnvironment) || this.authStore.isMoquiOnly ? this.authStore.getMaargOms : this.authStore.getOMS;
-      window.location.href = this.scheme + handle + appEnvironment + this.domain + (this.authStore.isAuthenticated ? `/login?oms=${oms.startsWith('http') ? isMaargLogin(handle, appEnvironment) || this.authStore.isMoquiOnly ? oms : oms.includes('/api') ? oms : `${oms}/api/` : oms}&token=${this.authStore.token.value}&expirationTime=${this.authStore.token.expiration}${isMaargLogin(handle, appEnvironment) ? '&omsRedirectionUrl=' + this.authStore.getOMS : isOmsWithMaarg(handle, appEnvironment) ? '&omsRedirectionUrl=' + this.authStore.getMaargOms : ''}` : '')
+      const oms = isMaargLogin(handle, targetEnvironment) || this.authStore.isMoquiOnly ? this.authStore.getMaargOms : this.authStore.getOMS;
+      window.location.href = this.scheme + handle + targetEnvironment + this.domain + (this.authStore.isAuthenticated ? `/login?oms=${oms.startsWith('http') ? isMaargLogin(handle, targetEnvironment) || this.authStore.isMoquiOnly ? oms : oms.includes('/api') ? oms : `${oms}/api/` : oms}&token=${this.authStore.token.value}&expirationTime=${this.authStore.token.expiration}${isMaargLogin(handle, targetEnvironment) ? '&omsRedirectionUrl=' + this.authStore.getOMS : isOmsWithMaarg(handle, targetEnvironment) ? '&omsRedirectionUrl=' + this.authStore.getMaargOms : ''}` : '')
     },
     async openUserActionsPopover(event: any) {
       const userActionsPopover = await popoverController.create({

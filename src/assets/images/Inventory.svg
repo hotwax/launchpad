@@ -1,14 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="186" height="204" viewBox="0 0 186 204" fill="none">
-  <path d="M14 56 93 10.4 172 56v91.2L93 192.8l-79-45.6Z" stroke="#EC2227" stroke-width="2.25"/>
-  <defs>
-    <g id="carton" stroke="#9B1721" stroke-width="1.7" stroke-linejoin="round">
-      <path d="m0 0 24-14L48 0 24 14Z" fill="#FF6C68"/>
-      <path d="m0 0 24 14v28L0 28Z" fill="#E53237"/>
-      <path d="m24 14 24-14v28L24 42Z" fill="#B8202A"/>
-      <path d="m10-6 5-3L39 5v8l-5 3V8Z" fill="#FFAE9C" stroke="none"/>
-    </g>
-  </defs>
-  <use href="#carton" x="43" y="102"/>
-  <use href="#carton" x="94" y="102"/>
-  <use href="#carton" x="68.5" y="66"/>
+<svg width="186" height="204" viewBox="0 0 186 204" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#inventory-frame-shadow)">
+<path d="M13.9819 56.3789L93 10.7577L172.018 56.3789V147.621L93 193.242L13.9819 147.621V56.3789Z" stroke="#EC2227" stroke-width="2.24609"/>
+</g>
+<title>Inventory</title>
+<defs>
+  <g id="inventory-carton" stroke="#AD181B" stroke-width="1.65" stroke-linejoin="round">
+    <path d="M0 14.5 25 0l25 14.5L25 29Z" fill="#FA2327"/>
+    <path d="M0 14.5 25 29v28.8L0 43.3Z" fill="#D41E21"/>
+    <path d="M25 29 50 14.5v28.8L25 57.8Z" fill="#AD181B"/>
+    <path d="m10 8.7 5-2.9 25 14.5v9.2l-5 2.9v-9.2Z" fill="white" stroke-width="1.1"/>
+    <path d="m4.5 34.4 8 4.6v4.4l-8-4.6Z" fill="white" stroke="none"/>
+  </g>
+<filter id="inventory-frame-shadow" x="3.87451" y="0.476562" width="178.251" height="203.047" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="-2.24609" dy="-2.24609"/>
+<feGaussianBlur stdDeviation="3.36914"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_24025_85404"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="2.24609" dy="2.24609"/>
+<feGaussianBlur stdDeviation="3.36914"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.682353 0 0 0 0 0.682353 0 0 0 0 0.752941 0 0 0 0.4 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_24025_85404" result="effect2_dropShadow_24025_85404"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_24025_85404" result="shape"/>
+</filter>
+</defs>
+<use href="#inventory-carton" x="42" y="96"/>
+<use href="#inventory-carton" x="94" y="96"/>
+<use href="#inventory-carton" x="68" y="52"/>
 </svg>
