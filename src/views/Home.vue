@@ -48,10 +48,10 @@
                 <ion-buttons class="app-links" v-else>
                   <!-- Disabled is added on the buttons only for the case when specific instance of the app support maarg login -->
                   <!-- This checks can be removed when all the app instance uses a single login flow either from ofbiz or from moqui -->
-                  <ion-button color="medium" :disabled="authStore.isAuthenticated && isMaargLogin(app.handle, devHandle) && !authStore.getMaargOms" @click.stop="generateAppLink(app, devHandle)" :data-testid="'dev-button-' + app.handle">
+                  <ion-button color="medium" :disabled="authStore.isAuthenticated && isMaargLogin(app.handle) && !authStore.getMaargOms" @click.stop="generateAppLink(app, devHandle)" :data-testid="'dev-button-' + app.handle">
                     <ion-icon slot="icon-only" :icon="codeWorkingOutline" />
                   </ion-button>
-                  <ion-button color="medium" :disabled="authStore.isAuthenticated && isMaargLogin(app.handle, uatHandle) && !authStore.getMaargOms" @click.stop="generateAppLink(app, uatHandle)" :data-testid="'uat-button-' + app.handle">
+                  <ion-button color="medium" :disabled="authStore.isAuthenticated && isMaargLogin(app.handle) && !authStore.getMaargOms" @click.stop="generateAppLink(app, uatHandle)" :data-testid="'uat-button-' + app.handle">
                     <ion-icon slot="icon-only" :icon="shieldHalfOutline" />
                   </ion-button>
                 </ion-buttons>
@@ -177,6 +177,8 @@ export default defineComponent({
       }
     },
     generateAppLink(app: any, appEnvironment = '') {
+      if (app.handle === 'inventory' && this.isAppBlocked(app)) return
+      const targetEnvironment = app.handle === 'inventory' ? this.devHandle : appEnvironment
       let handle = app.handle
       // Below logic handles the redirection of user to legacy or new app version
       /*
@@ -191,8 +193,8 @@ export default defineComponent({
         handle = app.handle + "-legacy"
       }
 
-      const oms = isMaargLogin(handle, appEnvironment) || this.authStore.isMoquiOnly ? this.authStore.getMaargOms : this.authStore.getOMS;
-      window.location.href = this.scheme + handle + appEnvironment + this.domain + (this.authStore.isAuthenticated ? `/login?oms=${oms.startsWith('http') ? isMaargLogin(handle, appEnvironment) || this.authStore.isMoquiOnly ? oms : oms.includes('/api') ? oms : `${oms}/api/` : oms}&token=${this.authStore.token.value}&expirationTime=${this.authStore.token.expiration}${isMaargLogin(handle, appEnvironment) ? '&omsRedirectionUrl=' + this.authStore.getOMS : isOmsWithMaarg(handle, appEnvironment) ? '&omsRedirectionUrl=' + this.authStore.getMaargOms : ''}` : '')
+      const oms = isMaargLogin(handle) || this.authStore.isMoquiOnly ? this.authStore.getMaargOms : this.authStore.getOMS;
+      window.location.href = this.scheme + handle + targetEnvironment + this.domain + (this.authStore.isAuthenticated ? `/login?oms=${oms.startsWith('http') ? isMaargLogin(handle) || this.authStore.isMoquiOnly ? oms : oms.includes('/api') ? oms : `${oms}/api/` : oms}&token=${this.authStore.token.value}&expirationTime=${this.authStore.token.expiration}${isMaargLogin(handle) ? '&omsRedirectionUrl=' + this.authStore.getOMS : isOmsWithMaarg(handle) ? '&omsRedirectionUrl=' + this.authStore.getMaargOms : ''}` : '')
     },
     async openUserActionsPopover(event: any) {
       const userActionsPopover = await popoverController.create({

@@ -75,6 +75,13 @@ const appInfo = [{
   type: 'Inventory',
   appPermission: "APP_TRANSFERS_VIEW",
 }, {
+  handle: 'inventory',
+  name: 'Inventory',
+  resource: require('../assets/images/Inventory.svg'),
+  type: 'Inventory',
+  appPermission: "APP_INVENTORY_VIEW",
+  requiresAuth: true,
+}, {
   handle: 'import',
   name: 'Import',
   resource: require('../assets/images/Import.svg'),
@@ -116,16 +123,20 @@ const showToast = async (message: string) => {
   return toast.present();
 }
 
-const isMaargLogin = (handle: string, environment = "") => {
-  const appHandle = environment ? handle + environment : handle
-  const maargLoginApps = JSON.parse(process.env.VUE_APP_MAARG_LOGIN ? process.env.VUE_APP_MAARG_LOGIN : [])
-  return maargLoginApps.some((appName: string) => appHandle.includes(appName))
+const getAppHandle = (handleOrUrl: string) => {
+  const target = handleOrUrl?.toLowerCase() || "";
+  const hostname = target.match(/^https?:\/\/([a-z0-9-]+)\.hotwax\.io(?:[/?#]|$)/)?.[1];
+  return (hostname || target).replace(/-(dev|uat|legacy)$/, "");
 }
 
-const isOmsWithMaarg = (handle: string, environment = "") => {
-  const appHandle = environment ? handle + environment : handle
-  const appsWithMarg = JSON.parse(process.env.VUE_APP_OMS_WITH_MAARG ? process.env.VUE_APP_OMS_WITH_MAARG : [])
-  return appsWithMarg.some((appName: string) => appHandle.includes(appName))
+const isMaargLogin = (handleOrUrl: string) => {
+  const maargLoginApps: string[] = JSON.parse(process.env.VUE_APP_MAARG_LOGIN || "[]");
+  return maargLoginApps.includes(getAppHandle(handleOrUrl));
+}
+
+const isOmsWithMaarg = (handleOrUrl: string) => {
+  const appsWithMaarg: string[] = JSON.parse(process.env.VUE_APP_OMS_WITH_MAARG || "[]");
+  return appsWithMaarg.includes(getAppHandle(handleOrUrl));
 }
 
 export { App, appInfo, isMaargLogin, isOmsWithMaarg, showToast }
