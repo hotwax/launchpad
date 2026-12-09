@@ -17,29 +17,20 @@
             <ion-item lines="none">
               <ion-input :label="translate('Username')" label-placement="stacked" name="username" :model-value="username" id="username" type="text" disabled />
             </ion-item>
-            <ion-item lines="full">
+            <ion-item lines="none">
               <ion-input
                 :label="translate('Reset password')"
                 label-placement="stacked"
                 name="resetPassword"
                 v-model="resetPassword"
                 id="resetPassword"  
-                :type="showOldPassword ? 'text' : 'password'"
+                type="password"
+                :helper-text="translate('Input reset password received via mail')"
                 autocomplete="off"
                 required
               />
-              <ion-button
-              fill="clear"
-              slot="end"
-              @click="showOldPassword = !showOldPassword"
-            >
-              <ion-icon
-                :icon="showOldPassword ? eyeOutline : eyeOffOutline"
-                slot="icon-only"
-              />
-            </ion-button>
             </ion-item>
-            <ion-item lines="full">
+            <ion-item lines="none">
               <ion-input
                 id="newPassword"
                 ref="newPasswordInput"
@@ -47,25 +38,14 @@
                 :label="translate('New password')"
                 label-placement="stacked"
                 name="newPassword"
-                :type="showPassword ? 'text' : 'password'"
+                type="password"
                 :error-text="translate('Password requirements not fulfilled.')"
                 autocomplete="new-password"
                 @keyup="validateNewPassword"
                 @ion-blur="markTouched(newPasswordInput)"
               />
-              <ion-button
-              fill="clear"
-              slot="end"
-              @click="showPassword = !showPassword"
-            >
-              <ion-icon
-                :icon="showPassword ? eyeOutline : eyeOffOutline"
-                slot="icon-only"
-              />
-            </ion-button>
-
             </ion-item>
-            <ion-item lines="full">
+            <ion-item lines="none">
               <ion-input
                 id="newPasswordVerify"
                 ref="newPasswordVerifyInput"
@@ -73,22 +53,12 @@
                 :label="translate('Verify new password')"
                 label-placement="stacked"
                 name="newPasswordVerify"
-                :type="showConfirm ? 'text' : 'password'"
+                type="password"
                 :error-text="translate('Passwords do not match.')"
                 autocomplete="new-password"
                 @keyup="validateNewPasswordVerify"
                 @ion-blur="markTouched(newPasswordVerifyInput)"
               />
-              <ion-button
-              fill="clear"
-              slot="end"
-              @click="showConfirm = !showConfirm"
-            >
-              <ion-icon
-                :icon="showConfirm ? eyeOutline : eyeOffOutline"
-                slot="icon-only"
-              />
-            </ion-button>
             </ion-item>
 
             <div class="ion-padding">
@@ -109,7 +79,7 @@
 import { computed, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { IonButton, IonContent, IonIcon, IonInput, IonItem, IonPage, IonSpinner } from "@ionic/vue";
-import { arrowForwardOutline, eyeOffOutline, eyeOutline, warningOutline } from "ionicons/icons";
+import { arrowForwardOutline, warningOutline } from "ionicons/icons";
 import { client, hasError } from "@hotwax/oms-api";
 import Logo from "@/components/Logo.vue";
 import { showToast } from "@/util";
@@ -127,9 +97,6 @@ const isLinkValid = computed(() => !!(userId.value && username.value && maarg.va
 const resetPassword = ref("");
 const newPassword = ref("");
 const newPasswordVerify = ref("");
-const showOldPassword = ref(false);
-const showPassword = ref(false);
-const showConfirm = ref(false);
 const isSubmitting = ref(false);
 const newPasswordInput = ref<any>(null);
 const newPasswordVerifyInput = ref<any>(null);
